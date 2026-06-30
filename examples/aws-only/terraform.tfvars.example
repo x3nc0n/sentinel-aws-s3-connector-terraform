@@ -1,0 +1,19 @@
+aws_region            = "us-east-1"
+bucket_name           = "my-guardduty-logs-prod"
+sentinel_workspace_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+auth_mode        = "oidc"
+filter_gzip_only = true
+filter_prefix    = ""
+
+# Uncomment to pin sessions to this workspace (adds RoleSessionName condition)
+# enable_session_name_condition = true
+
+# Uncomment to use legacy cross-account ExternalId model instead of OIDC
+# auth_mode = "external_id"
+
+tags = {
+  Environment = "production"
+  ManagedBy   = "terraform"
+  Project     = "sentinel-aws-connector"
+}

@@ -1,0 +1,17 @@
+resource_group_name = "rg-sentinel-aws-connector"
+location            = "eastus"
+workspace_name      = "law-sentinel-aws"
+name_suffix         = "prod"
+
+# Obtain these from the aws-only example outputs (or aws-s3-connector module outputs)
+aws_role_arn = "arn:aws:iam::123456789012:role/OIDC_Sentinel-my-guardduty-logs"
+sqs_urls     = ["https://sqs.us-east-1.amazonaws.com/123456789012/AzureSentinelNotifications-my-guardduty-logs"]
+
+destination_table        = "AWSGuardDuty"
+workspace_retention_days = 90
+
+tags = {
+  Environment = "production"
+  ManagedBy   = "terraform"
+  Project     = "sentinel-aws-connector"
+}

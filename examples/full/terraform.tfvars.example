@@ -1,0 +1,20 @@
+aws_region = "us-east-1"
+
+# AWS
+bucket_name           = "my-guardduty-logs-prod"
+sentinel_workspace_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+auth_mode             = "oidc"
+filter_gzip_only      = true
+
+# Azure
+resource_group_name = "rg-sentinel-aws-connector"
+location            = "eastus"
+workspace_name      = "law-sentinel-aws"
+name_suffix         = "prod"
+destination_table   = "AWSGuardDuty"
+
+tags = {
+  Environment = "production"
+  ManagedBy   = "terraform"
+  Project     = "sentinel-aws-connector"
+}
